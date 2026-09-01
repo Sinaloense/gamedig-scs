@@ -29,13 +29,6 @@ class ServersQueryController {
         // Almacenar servers
         const servers = validation.data.servers;
 
-        if(servers === undefined) {
-            // Enviar resultados
-            return res.status(200).json({
-                servers: [],
-            });
-        }
-
         // Almacenar respuesta de los servers
         // Consultar todos los servers al mismo tiempo
         const serversResponse = await Promise.all(
