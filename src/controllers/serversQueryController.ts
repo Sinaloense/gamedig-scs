@@ -1,6 +1,13 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
+import { LRUCache } from 'lru-cache';
 import { GameDig } from 'gamedig';
+
+// Cache de servidoes
+const serverCache = new LRUCache({
+  max: 1000, // Servidores maximos a almacenar en cache
+  ttl: 1000 * 5, // Duración de cache en ms
+});
 
 // Validación de datos
 const serverQuerySchema = z.object({
@@ -37,12 +44,26 @@ class ServersQueryController {
     const serversResponse = await Promise.all(
       servers.map(async (server) => {
         try {
+          const cacheKey = `${server.type}:${server.ip}:${server.port}`;
+
+          // Verificar si existe en caché
+          const cachedResponse = serverCache.get(cacheKey);
+
+          // Si existe cache
+          if (cachedResponse !== undefined) {
+            return cachedResponse;
+          }
+
+          // Consultar servidor
           const response = await GameDig.query({
             type: server.type,
             host: server.ip,
             port: server.port,
             socketTimeout: server.timeout,
           });
+
+          // Almacenar cache
+          serverCache.set(cacheKey, response);
 
           return response;
         } catch {
