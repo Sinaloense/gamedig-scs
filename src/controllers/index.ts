@@ -1,1 +1,1 @@
-export { serversQueryController } from "./serversQueryController.js";
+export { serversQueryController } from './serversQueryController.js';

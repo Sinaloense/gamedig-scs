@@ -1,1 +1,1 @@
-export { serversQueryRoute } from "./serversQueryRoute.js";
+export { serversQueryRoute } from './serversQueryRoute.js';
