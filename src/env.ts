@@ -1,0 +1,2 @@
+// Cargar env
+process.loadEnvFile();

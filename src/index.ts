@@ -1,6 +1,4 @@
-// Cargar env
-process.loadEnvFile();
-
+import './env.js';
 import { ExpressServer } from './servers/index.js';
 
 // Inicializar express

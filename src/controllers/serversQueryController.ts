@@ -21,7 +21,7 @@ const serverQuerySchema = z.object({
       }),
     )
     .min(1)
-    .max(20),
+    .max(process.env.MAX_SERVERS ? parseInt(process.env.MAX_SERVERS, 10) : 20),
 });
 
 class ServersQueryController {
